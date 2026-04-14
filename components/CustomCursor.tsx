@@ -70,7 +70,7 @@ export default function CustomCursor() {
     let animationFrameId: number;
     const render = () => {
       // Lerp logic: currentPos += (targetPos - currentPos) * amount
-      const amount = 0.2; // Adjust for more/less lag
+      const amount = 0.65; // High value for snappy, slight lag for organic feel
       cursorPos.current.x += (mousePos.current.x - cursorPos.current.x) * amount;
       cursorPos.current.y += (mousePos.current.y - cursorPos.current.y) * amount;
 
@@ -97,7 +97,7 @@ export default function CustomCursor() {
   return (
     <div
       ref={cursorRef}
-      className={`fixed top-0 left-0 pointer-events-none z-[9999] transition-[transform] duration-75`}
+      className="fixed top-0 left-0 pointer-events-none z-[9999]"
       style={{
         // Initially place it off-screen so you don't see it in upper-left corner
         transform: "translate3d(-100px, -100px, 0)",
